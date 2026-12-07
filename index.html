@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BazarLivre - Compra e Venda Direta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Bazar<span>Livre</span></div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar produtos, marcas e muito mais...">
+                <button onclick="filtrarProdutos()">Buscar</button>
+            </div>
+
+            <div class="user-actions">
+                <button class="btn-anunciar" onclick="abrirModalAnuncio()">+ Anunciar Grátis</button>
+                <button class="btn-carrinho" onclick="abrirModalCarrinho()">
+                    🛒 Carrinho (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Categorias -->
+    <nav class="categories">
+        <div class="container">
+            <button class="cat-btn active" onclick="filtrarCategoria('Todos', this)">Todos</button>
+            <button class="cat-btn" onclick="filtrarCategoria('Eletrônicos', this)">Eletrônicos</button>
+            <button class="cat-btn" onclick="filtrarCategoria('Casa', this)">Casa e Móveis</button>
+            <button class="cat-btn" onclick="filtrarCategoria('Moda', this)">Moda</button>
+            <button class="cat-btn" onclick="filtrarCategoria('Esportes', this)">Esportes</button>
+        </div>
+    </nav>
+
+    <!-- Grade de Produtos -->
+    <main class="container">
+        <h2 class="section-title" id="tituloSecao">Destaques do dia</h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Os produtos serão inseridos aqui via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Modal para Novo Anúncio -->
+    <div id="modalAnuncio" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalAnuncio()">&times;</span>
+            <h2>Publicar Novo Anúncio</h2>
+            <form id="formAnuncio" onsubmit="adicionarProduto(event)">
+                <label>Título do Produto:</label>
+                <input type="text" id="prodTitulo" required placeholder="Ex: Smartphone 128GB Seminovo">
+
+                <label>Preço (R$):</label>
+                <input type="number" id="prodPreco" step="0.01" required placeholder="Ex: 1200.00">
+
+                <label>Categoria:</label>
+                <select id="prodCategoria" required>
+                    <option value="Eletrônicos">Eletrônicos</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Moda">Moda</option>
+                    <option value="Esportes">Esportes</option>
+                </select>
+
+                <label>URL da Imagem (ou deixe em branco para imagem padrão):</label>
+                <input type="url" id="prodImagem" placeholder="https://exemplo.com">
+
+                <label>Condição:</label>
+                <select id="prodCondicao">
+                    <option value="Novo">Novo</option>
+                    <option value="Usado">Usado</option>
+                </select>
+
+                <button type="submit" class="btn-submit">Publicar Anúncio</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div id="modalCarrinho" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalCarrinho()">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <div id="cartItems">
+                <p>Seu carrinho está vazio.</p>
+            </div>
+            <div class="cart-total">
+                Total: R$ <span id="cartTotal">0,00</span>
+            </div>
+            <button class="btn-submit" onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+                                                     </html>
+                                                     
